@@ -38,6 +38,13 @@ local function box(cart)
     return b
 end
 
+-- True iff this cartridge is a video game (BoxData empty, GameData filled).
+function M.isGame(cart)
+    local ps   = cart[PRODUCT_STRUCTURE_KEY]; if not ps   then return false end
+    local base = ps[BASE_STRUCTURE_KEY];      if not base then return false end
+    return empty(base[BOX_DATA_KEY]) and not empty(base[GAME_DATA_KEY])
+end
+
 -- Returns the integer SKU, or nil if any struct level is missing.
 function M.read(cart)
     local b = box(cart); if not b then return nil end
